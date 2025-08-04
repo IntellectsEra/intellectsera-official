@@ -1,3 +1,6 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { PlusGrid, PlusGridItem, PlusGridRow } from '@/components/plus-grid';
 import { Button } from '../components/button';
 import { Container } from '../components/container';
@@ -8,21 +11,45 @@ import { Subheading } from '../components/text';
 
 function CallToAction() {
   return (
-    <div className='relative pt-20 pb-16 text-center sm:py-24'>
-      <hgroup>
+    <motion.div
+      className='relative pt-20 pb-16 text-center sm:py-24'
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: 'easeOut' }}
+      viewport={{ once: true }}
+    >
+      <motion.hgroup>
         <Subheading>We’re Hiring</Subheading>
-        <p className='mt-6 text-3xl font-medium tracking-tight text-gray-950 sm:text-5xl'>
+        <motion.p
+          className='mt-6 text-3xl font-medium tracking-tight text-gray-950 sm:text-5xl'
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           Build with purpose.
           <br />
           Join and Grow with us.
-        </p>
-      </hgroup>
-      <p className='mx-auto mt-6 max-w-[38%] text-sm/6 text-gray-500'>
+        </motion.p>
+      </motion.hgroup>
+      <motion.p
+        className='mx-auto mt-6 max-w-[38%] text-sm/6 text-gray-500'
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.6 }}
+        viewport={{ once: true }}
+      >
         If you’re passionate about design, development, or storytelling. Then
         share your profile to{' '}
         <strong className='font-mono'>hr@intellectsera.com</strong>
-      </p>
-      <div className='mt-6'>
+      </motion.p>
+      <motion.div
+        className='mt-6'
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.6 }}
+        viewport={{ once: true }}
+      >
         <Button
           className='w-full sm:w-auto font-mono'
           href='mailto:hr@intellectsera.com'
@@ -30,8 +57,8 @@ function CallToAction() {
         >
           🚀 Send Your Story
         </Button>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -53,16 +80,26 @@ function SitemapLink(props: React.ComponentPropsWithoutRef<typeof Link>) {
 function Sitemap() {
   return (
     <>
-      <div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+        viewport={{ once: true }}
+      >
         <SitemapLinks>
           <SitemapLink href='/terms-conditions'>Terms of service</SitemapLink>
         </SitemapLinks>
-      </div>
-      <div>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
+        viewport={{ once: true }}
+      >
         <SitemapLinks>
           <SitemapLink href='/privacy'>Privacy policy</SitemapLink>
         </SitemapLinks>
-      </div>
+      </motion.div>
     </>
   );
 }
@@ -98,40 +135,48 @@ function SocialIconLinkedIn(props: React.ComponentPropsWithoutRef<'svg'>) {
 function SocialLinks() {
   return (
     <>
-      <Link
-        href='https://facebook.com'
-        target='_blank'
-        aria-label='Visit us on Facebook'
-        className='text-gray-950 data-hover:text-gray-950/75'
-      >
-        <SocialIconFacebook className='size-4' />
-      </Link>
-      <Link
-        href='https://x.com'
-        target='_blank'
-        aria-label='Visit us on X'
-        className='text-gray-950 data-hover:text-gray-950/75'
-      >
-        <SocialIconX className='size-4' />
-      </Link>
-      <Link
-        href='https://linkedin.com'
-        target='_blank'
-        aria-label='Visit us on LinkedIn'
-        className='text-gray-950 data-hover:text-gray-950/75'
-      >
-        <SocialIconLinkedIn className='size-4' />
-      </Link>
+      {['https://facebook.com', 'https://x.com', 'https://linkedin.com'].map(
+        (url, index) => (
+          <motion.div
+            key={url}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 + index * 0.1, duration: 0.5 }}
+            viewport={{ once: true }}
+          >
+            <Link
+              href={url}
+              target='_blank'
+              aria-label={`Visit us on ${url}`}
+              className='text-gray-950 data-hover:text-gray-950/75'
+            >
+              {url.includes('facebook') && (
+                <SocialIconFacebook className='size-4' />
+              )}
+              {url.includes('x.com') && <SocialIconX className='size-4' />}
+              {url.includes('linkedin') && (
+                <SocialIconLinkedIn className='size-4' />
+              )}
+            </Link>
+          </motion.div>
+        )
+      )}
     </>
   );
 }
 
 function Copyright() {
   return (
-    <div className='text-sm/6 font-mono text-gray-950 text-center sm:text-left'>
+    <motion.div
+      className='text-sm/6 font-mono text-gray-950 text-center sm:text-left'
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.4, duration: 0.5 }}
+      viewport={{ once: true }}
+    >
       &copy; {new Date().getFullYear()} IntellectsEra Technologies Pvt Ltd. All
       rights reserved.
-    </div>
+    </motion.div>
   );
 }
 
@@ -147,10 +192,17 @@ export function Footer() {
               <div className='flex items-center justify-center sm:justify-between flex-wrap gap-y-10 lg:gap-8'>
                 <div className='col-span-2 flex'>
                   <PlusGridItem className='py-3'>
-                    <Logo />
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1, duration: 0.5 }}
+                      viewport={{ once: true }}
+                    >
+                      <Logo />
+                    </motion.div>
                   </PlusGridItem>
                 </div>
-                <div className='flex items-center gap-x-8 gap-y-12 '>
+                <div className='flex items-center gap-x-8 gap-y-12'>
                   <Sitemap />
                 </div>
               </div>

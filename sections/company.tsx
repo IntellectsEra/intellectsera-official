@@ -1,4 +1,7 @@
+'use client';
+
 import { Subheading } from '../components/text';
+import { motion } from 'framer-motion';
 
 export default function Company() {
   return (
@@ -33,6 +36,8 @@ export default function Company() {
             strokeWidth={0}
           />
         </svg>
+
+        {/* Gradient Shape */}
         <div
           aria-hidden='true'
           className='absolute top-0 right-0 left-1/2 -z-10 -ml-24 transform-gpu overflow-hidden blur-3xl lg:ml-24 xl:ml-48'
@@ -45,15 +50,38 @@ export default function Company() {
             className='aspect-801/1036 w-[50.0625rem] bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30'
           />
         </div>
+
+        {/* Content */}
         <div className='overflow-hidden'>
           <div className='mx-auto max-w-7xl px-6 pt-36 pb-14 sm:pt-60 lg:px-8 lg:pt-32'>
             <div className='mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center'>
-              <div className='relative w-full lg:max-w-xl lg:shrink-0 xl:max-w-2xl'>
+              {/* Left Text Block */}
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: 'easeOut' }}
+                viewport={{ once: true }}
+                className='relative w-full lg:max-w-xl lg:shrink-0 xl:max-w-2xl'
+              >
                 <Subheading className='mt-16'>About Us</Subheading>
-                <h1 className='text-5xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-7xl'>
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+                  viewport={{ once: true }}
+                  className='text-5xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-7xl'
+                >
                   We speak design, think in code, and deliver results.
-                </h1>
-                <p className='mt-8 text-lg font-medium text-pretty text-gray-500 sm:max-w-md sm:text-lg/9 lg:max-w-none'>
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+                  viewport={{ once: true }}
+                  className='mt-8 text-lg font-medium text-pretty text-gray-500 sm:max-w-md sm:text-lg/9 lg:max-w-none'
+                >
                   We’re a multi-disciplinary team of designers, developers, and
                   strategists crafting digital solutions that are as thoughtful
                   as they are powerful. We don’t just support innovation, We
@@ -63,56 +91,94 @@ export default function Company() {
                   realities. Whether it’s a brand identity or a full-scale
                   digital product, we partner deeply, design with intent, and
                   build with clarity, scale, and strategy at the core.
-                </p>
-              </div>
-              <div className='mt-14 flex justify-end gap-8 sm:-mt-44 sm:justify-start sm:pl-20 lg:mt-0 lg:pl-0'>
-                <div className='ml-auto w-44 flex-none space-y-8 pt-32 sm:ml-0 sm:pt-80 lg:order-last lg:pt-36 xl:order-none xl:pt-80'>
+                </motion.p>
+              </motion.div>
+
+              {/* Right Image Group */}
+              <motion.div
+                initial='hidden'
+                whileInView='visible'
+                viewport={{ once: true }}
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.2,
+                      delayChildren: 0.5,
+                    },
+                  },
+                }}
+                className='mt-14 flex justify-end gap-8 sm:-mt-44 sm:justify-start sm:pl-20 lg:mt-0 lg:pl-0'
+              >
+                {/* Column 1 */}
+                <motion.div
+                  variants={{
+                    hidden: { opacity: 0, y: 40 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className='ml-auto w-44 flex-none space-y-8 pt-32 sm:ml-0 sm:pt-80 lg:order-last lg:pt-36 xl:order-none xl:pt-80'
+                >
                   <div className='relative'>
                     <img
                       alt=''
-                      src='https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&h=528&q=80'
+                      src='https://images.unsplash.com/photo-1557804506-669a67965ba0?...'
                       className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
                     />
                     <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
                   </div>
-                </div>
-                <div className='mr-auto w-44 flex-none space-y-8 sm:mr-0 sm:pt-52 lg:pt-36'>
-                  <div className='relative'>
-                    <img
-                      alt=''
-                      src='https://images.unsplash.com/photo-1485217988980-11786ced9454?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&h=528&q=80'
-                      className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
-                    />
-                    <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
-                  </div>
-                  <div className='relative'>
-                    <img
-                      alt=''
-                      src='https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=focalpoint&fp-x=.4&w=396&h=528&q=80'
-                      className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
-                    />
-                    <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
-                  </div>
-                </div>
-                <div className='w-44 flex-none space-y-8 pt-32 sm:pt-0'>
-                  <div className='relative'>
-                    <img
-                      alt=''
-                      src='https://images.unsplash.com/photo-1670272504528-790c24957dda?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&crop=left&w=400&h=528&q=80'
-                      className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
-                    />
-                    <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
-                  </div>
-                  <div className='relative'>
-                    <img
-                      alt=''
-                      src='https://images.unsplash.com/photo-1670272505284-8faba1c31f7d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&h=528&q=80'
-                      className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
-                    />
-                    <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
-                  </div>
-                </div>
-              </div>
+                </motion.div>
+
+                {/* Column 2 */}
+                <motion.div
+                  variants={{
+                    hidden: { opacity: 0, y: 40 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className='mr-auto w-44 flex-none space-y-8 sm:mr-0 sm:pt-52 lg:pt-36'
+                >
+                  {[...Array(2)].map((_, i) => (
+                    <div className='relative' key={i}>
+                      <img
+                        alt=''
+                        src={
+                          i === 0
+                            ? 'https://images.unsplash.com/photo-1485217988980-11786ced9454?...'
+                            : 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?...'
+                        }
+                        className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
+                      />
+                      <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
+                    </div>
+                  ))}
+                </motion.div>
+
+                {/* Column 3 */}
+                <motion.div
+                  variants={{
+                    hidden: { opacity: 0, y: 40 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className='w-44 flex-none space-y-8 pt-32 sm:pt-0'
+                >
+                  {[...Array(2)].map((_, i) => (
+                    <div className='relative' key={i}>
+                      <img
+                        alt=''
+                        src={
+                          i === 0
+                            ? 'https://images.unsplash.com/photo-1670272504528-790c24957dda?...'
+                            : 'https://images.unsplash.com/photo-1670272505284-8faba1c31f7d?...'
+                        }
+                        className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
+                      />
+                      <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
+                    </div>
+                  ))}
+                </motion.div>
+              </motion.div>
             </div>
           </div>
         </div>

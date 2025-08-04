@@ -1,5 +1,8 @@
+'use client';
+
 import { Container } from '../components/container';
 import { Heading, Lead, Subheading } from '../components/text';
+import { motion, Variants } from 'framer-motion';
 
 const blogPosts = [
   {
@@ -53,36 +56,45 @@ const blogPosts = [
   },
 ];
 
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.2,
+      duration: 0.6,
+      ease: 'easeOut',
+    },
+  }),
+};
+
 function FeaturedPosts() {
   return (
-    <div className='mt-16  pb-14'>
+    <div className='mt-16 pb-14'>
       <Container>
         <div className='mt-6 grid grid-cols-1 gap-8 lg:grid-cols-3'>
-          {blogPosts.map((post) => (
-            <article
+          {blogPosts.map((post, index) => (
+            <motion.article
               key={post.id}
               className='relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pt-80 pb-8 sm:pt-48 lg:pt-80'
+              initial='hidden'
+              whileInView='visible'
+              viewport={{ once: true, amount: 0.3 }}
+              variants={cardVariants}
+              custom={index}
             >
               <img
                 alt=''
                 src={post.imageUrl}
                 className='absolute inset-0 -z-10 size-full object-cover'
               />
-              <div className='absolute inset-0 -z-10 bg-linear-to-t from-gray-900 via-gray-900/40' />
+              <div className='absolute inset-0 -z-10 bg-gradient-to-t from-gray-900 via-gray-900/40' />
               <div className='absolute inset-0 -z-10 rounded-2xl ring-1 ring-gray-900/10 ring-inset' />
-
               <div className='flex flex-wrap items-center gap-y-1 overflow-hidden text-sm/6 text-gray-300'>
                 <time dateTime={post.datetime} className='mr-8'>
                   {post.date}
                 </time>
-                <div className='-ml-4 flex items-center gap-x-4'>
-                  <svg
-                    viewBox='0 0 2 2'
-                    className='-ml-0.5 size-0.5 flex-none fill-white/50'
-                  >
-                    <circle r={1} cx={1} cy={1} />
-                  </svg>
-                </div>
               </div>
               <h3 className='mt-3 text-lg/6 font-semibold text-white'>
                 <a href={post.href}>
@@ -90,7 +102,7 @@ function FeaturedPosts() {
                   {post.title}
                 </a>
               </h3>
-            </article>
+            </motion.article>
           ))}
         </div>
       </Container>
@@ -102,15 +114,23 @@ export default function Blog() {
   return (
     <main className='overflow-hidden' id='blog'>
       <Container>
-        <Subheading className='mt-16'>Blog</Subheading>
-        <Heading as='h1' className='mt-2'>
-          Insights, Ideas & Innovations.
-        </Heading>
-        <Lead className='mt-6 max-w-3xl'>
-          Thoughts on tech, design, education, and digital growth that shared to
-          inspire and inform.
-        </Lead>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+        >
+          <Subheading className='mt-16'>Blog</Subheading>
+          <Heading as='h1' className='mt-2'>
+            Insights, Ideas & Innovations.
+          </Heading>
+          <Lead className='mt-6 max-w-3xl'>
+            Thoughts on tech, design, education, and digital growth that inspire
+            and inform.
+          </Lead>
+        </motion.div>
       </Container>
+
       <FeaturedPosts />
     </main>
   );

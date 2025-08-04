@@ -1,6 +1,8 @@
+'use client';
+
 import React from 'react';
 import { Container } from '../components/container';
-
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 import Partner1 from '../public/assets/partner/p-1.webp';
@@ -19,7 +21,7 @@ export default function Partners() {
             <pattern
               x='50%'
               y='50%'
-              id='e9033f3e-f665-41a6-84ef-756f6778e6fe'
+              id='pattern-grid'
               width={200}
               height={200}
               patternUnits='userSpaceOnUse'
@@ -35,7 +37,7 @@ export default function Partners() {
             />
           </svg>
           <rect
-            fill='url(#e9033f3e-f665-41a6-84ef-756f6778e6fe)'
+            fill='url(#pattern-grid)'
             width='100%'
             height='100%'
             strokeWidth={0}
@@ -43,44 +45,69 @@ export default function Partners() {
         </svg>
       </div>
 
+      {/* Content */}
       <Container>
-        <h2 className='text-center text-lg/8 font-semibold text-gray-900'>
+        <motion.h2
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          viewport={{ once: true }}
+          className='text-center text-lg/8 font-semibold text-gray-900'
+        >
           The Choice of Creators, Builders, and Trailblazers
-        </h2>
+        </motion.h2>
+
         <div className='mx-auto mt-10 grid max-w-lg grid-cols-4 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-4'>
-          <Image
-            alt='Transistor'
-            src={Partner1}
-            width={158}
-            height={48}
-            className='col-span-2 max-h-12 w-full object-contain lg:col-span-1 filter grayscale'
-          />
-
-          <div className='col-span-2 col-start-2 max-h-12 w-full object-contain sm:col-start-auto lg:col-span-1'>
-            <h1 className='text-2xl font-extrabold text-gray-950'>
-              Maxelerators
-            </h1>
-          </div>
-          <div className='col-span-2 lg:col-span-1'>
-            <div className='flex items-center gap-2'>
-              <Image
-                alt='Reform'
-                src={Partner2}
-                width={158}
-                height={48}
-                className='h-auto max-w-16 object-contain filter grayscale'
-              />
-              <h1 className='text-2xl font-bold text-gray-950'>GK Exporters</h1>
-            </div>
-          </div>
-
-          <Image
-            alt='Tuple'
-            src={Partner3}
-            width={158}
-            height={48}
-            className='col-span-2 max-h-14 w-full object-contain lg:col-span-1 filter grayscale'
-          />
+          {[
+            <Image
+              key='p1'
+              alt='Transistor'
+              src={Partner1}
+              width={158}
+              height={48}
+              className='col-span-2 max-h-12 w-full object-contain lg:col-span-1 filter grayscale'
+            />,
+            <div
+              key='p2'
+              className='col-span-2 col-start-2 max-h-12 w-full object-contain sm:col-start-auto lg:col-span-1'
+            >
+              <h1 className='text-2xl font-extrabold text-gray-950'>
+                Maxelerators
+              </h1>
+            </div>,
+            <div key='p3' className='col-span-2 lg:col-span-1'>
+              <div className='flex items-center gap-2'>
+                <Image
+                  alt='Reform'
+                  src={Partner2}
+                  width={158}
+                  height={48}
+                  className='h-auto max-w-16 object-contain filter grayscale'
+                />
+                <h1 className='text-2xl font-bold text-gray-950'>
+                  GK Exporters
+                </h1>
+              </div>
+            </div>,
+            <Image
+              key='p4'
+              alt='Tuple'
+              src={Partner3}
+              width={158}
+              height={48}
+              className='col-span-2 max-h-14 w-full object-contain lg:col-span-1 filter grayscale'
+            />,
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: i * 0.2 }}
+              viewport={{ once: true }}
+            >
+              {item}
+            </motion.div>
+          ))}
         </div>
       </Container>
     </div>

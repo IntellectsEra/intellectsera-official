@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { Button } from '../components/button';
 import { Heading, Lead, Subheading } from '../components/text';
 
+import Wave from '../public/assets/branding/wave.png';
+import Image from 'next/image';
+
 export default function ContactForm() {
   return (
     <div className='relative  pb-14  px-6 pt-24 sm:pt-32 lg:px-8'>
@@ -169,17 +172,13 @@ export default function ContactForm() {
               .
             </p>
           </form>
-          <div className='lg:mt-6 lg:w-[23rem]  lg:flex-none'>
-            <img
-              alt=''
-              src='https://tailwindui.com/plus-assets/img/logos/workcation-logo-indigo-600.svg'
-              className='h-12 w-auto'
-            />
+          <div className='lg:mt-6 lg:w-[24rem]  lg:flex-none'>
+            <Image alt='' src={Wave} className='h-16 w-auto' />
             <figure className='mt-10'>
               <blockquote className='text-lg/8 font-semibold text-gray-900'>
                 <p>
-                  Not sure what to say? Just send us a ‘Hi’, We’ll take it from
-                  there. Ideas, questions, or memes. We’re here to help.
+                  Not sure what to say? Just send us a Hello, We’ll take it
+                  from there. Ideas, questions, or memes. We’re here to help.
                 </p>
               </blockquote>
 
