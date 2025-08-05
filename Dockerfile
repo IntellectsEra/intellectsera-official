@@ -18,9 +18,6 @@ RUN npm run build
 FROM node:22-alpine AS runner
 WORKDIR /app
 
-# Set environment variables
-ENV NODE_ENV production
-ENV PORT 3000
 
 # Copy only necessary files
 COPY --from=builder /app/public ./public
