@@ -60,4 +60,4 @@ services:
       - 'traefik.http.routers.frontend.tls=true'
       - 'traefik.http.routers.frontend.tls.certresolver=leresolver'
     expose:
-      - '3001'
+      - '3000'
