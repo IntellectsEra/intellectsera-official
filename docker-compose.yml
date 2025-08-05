@@ -1,0 +1,63 @@
+services:
+  traefik:
+    image: traefik:v3.5
+    pull_policy: always
+    restart: unless-stopped
+    container_name: traefik
+    command:
+      - '--api.dashboard=true'
+      - '--providers.docker=true'
+      - '--entrypoints.web.address=:80'
+      - '--entrypoints.websecure.address=:443'
+
+      - '--certificatesresolvers.leresolver.acme.caserver=https://acme-v02.api.letsencrypt.org/directory'
+      - '--certificatesresolvers.leresolver.acme.email=intellectsera.tech@gmail.com'
+      - '--certificatesresolvers.leresolver.acme.storage=acme.json'
+      - '--certificatesresolvers.leresolver.acme.httpchallenge.entrypoint=web'
+    ports:
+      - '80:80'
+      - '443:443'
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.middlewares.compression.compress=true'
+      - 'traefik.http.middlewares.secure-headers.headers.stsSeconds=63072000'
+      - 'traefik.http.middlewares.secure-headers.headers.stsIncludeSubdomains=true'
+      - 'traefik.http.middlewares.secure-headers.headers.stsPreload=true'
+      - 'traefik.http.middlewares.secure-headers.headers.forceSTSHeader=true'
+      - 'traefik.http.middlewares.secure-headers.headers.sslRedirect=false'
+      - 'traefik.http.middlewares.secure-headers.headers.sslForceHost=false'
+      - 'traefik.http.middlewares.secure-headers.headers.frameDeny=true'
+      - 'traefik.http.middlewares.secure-headers.headers.contentTypeNosniff=true'
+      - 'traefik.http.middlewares.secure-headers.headers.browserXssFilter=true'
+      - 'traefik.http.middlewares.secure-headers.headers.referrerPolicy=no-referrer'
+      - 'traefik.http.middlewares.secure-headers.headers.permissionsPolicy=geolocation=(), microphone=()'
+
+        # Global redirect to https
+      - 'traefik.http.routers.http-catchall.entrypoints=web'
+      - 'traefik.http.routers.http-catchall.rule=hostregexp(`{host:.+}`)'
+      - 'traefik.http.routers.http-catchall.middlewares=redirect-to-https,www-to-non-www'
+      - 'traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https'
+
+      # Global www to non-www redirect middleware
+      - "traefik.http.middlewares.www-to-non-www.redirectregex.regex=^https://www\\.(.*)"
+      - 'traefik.http.middlewares.www-to-non-www.redirectregex.replacement=https://$${1}'
+      - 'traefik.http.middlewares.www-to-non-www.redirectregex.permanent=true'
+
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - './acme.json:/acme.json'
+
+  website:
+    build: .
+    container_name: website
+    image_name: website
+    restart: always
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.frontend.rule=Host(`intellectsera.com`) || Host(`www.intellectsera.com`)'
+      - 'traefik.http.routers.frontend.entrypoints=websecure'
+      - 'traefik.http.routers.frontend.middlewares=compression@docker,secure-headers@docker'
+      - 'traefik.http.routers.frontend.tls=true'
+      - 'traefik.http.routers.frontend.tls.certresolver=leresolver'
+    expose:
+      - '3001'
