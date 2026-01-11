@@ -11,7 +11,7 @@ import Partner3 from '../public/assets/partner/p-3.png';
 
 export default function Partners() {
   return (
-    <div className='relative isolate -z-10 my-32 sm:my-48'>
+    <div className='relative isolate -z-10 my-20 sm:my-48'>
       <div className='absolute inset-x-0 top-1/2 -z-10 flex -translate-y-1/2 justify-center overflow-hidden [mask-image:radial-gradient(50%_45%_at_50%_55%,white,transparent)]'>
         <svg
           aria-hidden='true'
@@ -57,7 +57,7 @@ export default function Partners() {
           The Choice of Creators, Builders, and Trailblazers
         </motion.h2>
 
-        <div className='mx-auto mt-10 grid max-w-lg grid-cols-4 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-4'>
+        <div className='mx-auto mt-10 grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-4'>
           {[
             <Image
               key='p1'
@@ -84,7 +84,7 @@ export default function Partners() {
                   height={48}
                   className='h-auto max-w-16 object-contain filter grayscale'
                 />
-                <h1 className='text-2xl font-bold text-gray-950'>
+                <h1 className='text-base md:text-2xl font-bold text-gray-950'>
                   GK Exporters
                 </h1>
               </div>

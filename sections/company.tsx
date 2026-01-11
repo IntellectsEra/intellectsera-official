@@ -3,6 +3,13 @@
 import { Subheading } from '../components/text';
 import { motion } from 'framer-motion';
 
+import Image1 from '../public/assets/company/col-1.jpeg';
+import Image2 from '../public/assets/company/col-2.jpeg';
+import Image3 from '../public/assets/company/col-3.jpeg';
+import Image4 from '../public/assets/company/col-4.jpeg';
+import Image5 from '../public/assets/company/col-5.jpg';
+import Image from 'next/image';
+
 export default function Company() {
   return (
     <main className='isolate' id='company'>
@@ -53,7 +60,7 @@ export default function Company() {
 
         {/* Content */}
         <div className='overflow-hidden'>
-          <div className='mx-auto max-w-7xl px-6 pt-36 pb-14 sm:pt-60 lg:px-8 lg:pt-32'>
+          <div className='mx-auto max-w-7xl px-6 pt-16 pb-14 sm:pt-24 lg:px-8 lg:pt-32'>
             <div className='mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center'>
               {/* Left Text Block */}
               <motion.div
@@ -120,9 +127,9 @@ export default function Company() {
                   className='ml-auto w-44 flex-none space-y-8 pt-32 sm:ml-0 sm:pt-80 lg:order-last lg:pt-36 xl:order-none xl:pt-80'
                 >
                   <div className='relative'>
-                    <img
+                    <Image
                       alt=''
-                      src='https://images.unsplash.com/photo-1557804506-669a67965ba0?...'
+                      src={Image1}
                       className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
                     />
                     <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
@@ -140,13 +147,9 @@ export default function Company() {
                 >
                   {[...Array(2)].map((_, i) => (
                     <div className='relative' key={i}>
-                      <img
+                      <Image
                         alt=''
-                        src={
-                          i === 0
-                            ? 'https://images.unsplash.com/photo-1485217988980-11786ced9454?...'
-                            : 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?...'
-                        }
+                        src={i === 0 ? Image2 : Image3}
                         className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
                       />
                       <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />
@@ -165,13 +168,9 @@ export default function Company() {
                 >
                   {[...Array(2)].map((_, i) => (
                     <div className='relative' key={i}>
-                      <img
+                      <Image
                         alt=''
-                        src={
-                          i === 0
-                            ? 'https://images.unsplash.com/photo-1670272504528-790c24957dda?...'
-                            : 'https://images.unsplash.com/photo-1670272505284-8faba1c31f7d?...'
-                        }
+                        src={i === 0 ? Image4 : Image5}
                         className='aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg'
                       />
                       <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset' />

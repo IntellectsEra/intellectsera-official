@@ -20,7 +20,7 @@ export default function Hero() {
       <Container className='relative'>
         <Navbar />
 
-        <div className='pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-32 md:pb-48'>
+        <div className='pt-16 pb-16 sm:pt-24 sm:pb-24 md:pt-32 md:pb-48'>
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}

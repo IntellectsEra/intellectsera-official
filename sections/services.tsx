@@ -8,7 +8,7 @@ import ServiceBentoCards from '../components/service-bento';
 
 function ServicesList() {
   return (
-    <div className='mt-16 bg-linear-to-t from-gray-100 pb-14'>
+    <div className='mt-12 bg-linear-to-t from-gray-100 pb-14'>
       <Container>
         <ServiceBentoCards />
       </Container>

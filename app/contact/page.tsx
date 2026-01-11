@@ -5,6 +5,7 @@ import { Navbar } from '@/shared/navbar';
 import { Footer } from '@/shared/footer';
 
 import ContactForm from '../../sections/contact-form';
+import MapLocation from '../../components/map-location';
 
 export const metadata: Metadata = {
   title: 'Contact Us | IntellectsEra – IT Solutions & Digital Agency',
@@ -20,6 +21,7 @@ export default function Contact() {
         <Navbar />
       </Container>
       <ContactForm />
+      <MapLocation />
       <Footer />
     </main>
   );

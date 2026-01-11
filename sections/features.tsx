@@ -38,7 +38,7 @@ const features = [
 
 export default function Features() {
   return (
-    <div className='bg-white py-24 sm:py-32' id='features'>
+    <div className='bg-white py-16 sm:py-32' id='features'>
       <Container>
         <div className='mx-auto grid items-start max-w-2xl grid-cols-1 gap-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-5'>
           {/* Heading Section */}

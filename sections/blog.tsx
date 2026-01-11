@@ -9,7 +9,7 @@ const blogPosts = [
     id: 1,
     title:
       'Why Today’s Graduates Must Rethink Their Career Path in the Era of AI',
-    href: '/blog/1',
+    href: '/blog/post-IEB01',
     description:
       'From voice assistants to smart recommendations, AI is silently transforming how we live, work, and connect. This post explores the subtle yet powerful integration of artificial intelligence in our daily routines.',
     imageUrl:
@@ -25,7 +25,7 @@ const blogPosts = [
   {
     id: 2,
     title: 'Why Design and UI Matter More Than Ever in the Digital World',
-    href: '/blog/2',
+    href: '/blog/post-IEB01',
     description:
       'Sustainability is no longer just about the environment—it’s shaping the future of digital experiences. Learn how designers are adopting green principles in tech and UI/UX.',
     imageUrl:
@@ -41,7 +41,7 @@ const blogPosts = [
   {
     id: 3,
     title: 'The Real ROI of Investing in Custom Software for Your Business',
-    href: '/blog/3',
+    href: '/blog/post-IEB01',
     description:
       'As companies embrace flexible work environments, culture and collaboration have been redefined. Discover the strategies successful teams use to stay connected and productive.',
     imageUrl:

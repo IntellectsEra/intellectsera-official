@@ -11,6 +11,7 @@ import { Link } from '../components/link';
 import { Logo } from '../components/logo';
 import { PlusGrid, PlusGridItem, PlusGridRow } from '../components/plus-grid';
 import { Button } from '@/components/button';
+import { usePathname } from 'next/navigation';
 
 const links = [
   { href: 'company', label: 'Company' },
@@ -74,7 +75,10 @@ function MobileNav() {
             }}
             key={href}
           >
-            <Link href={href} className='text-base font-medium text-gray-950'>
+            <Link
+              href={`/#${href}`}
+              className='text-base font-medium text-gray-950'
+            >
               {label}
             </Link>
           </motion.div>
@@ -108,6 +112,8 @@ function MobileNav() {
 }
 
 export function Navbar() {
+  const location = usePathname();
+
   return (
     <Disclosure as='header' className='pt-12 sm:pt-12'>
       <PlusGrid>
@@ -125,7 +131,7 @@ export function Navbar() {
             </PlusGridItem>
           </motion.div>
 
-          <DesktopNav />
+          {location === '/' && <DesktopNav />}
 
           <motion.div
             initial={{ opacity: 0, y: -10 }}

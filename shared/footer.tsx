@@ -33,7 +33,7 @@ function CallToAction() {
         </motion.p>
       </motion.hgroup>
       <motion.p
-        className='mx-auto mt-6 max-w-[38%] text-sm/6 text-gray-500'
+        className='mx-auto mt-6 md:max-w-[38%] text-sm/6 text-gray-500'
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.6 }}
