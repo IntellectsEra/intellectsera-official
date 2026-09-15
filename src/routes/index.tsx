@@ -1,12 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CTAButton, Eyebrow, GlassCard, Heading, Pill, RingMotif, Section } from "@/components/site/ui";
+import {
+  CTAButton,
+  Eyebrow,
+  GlassCard,
+  Heading,
+  Pill,
+  RingMotif,
+  Section,
+} from "@/components/site/ui";
 import { Reveal } from "@/components/site/Reveal";
 import heroImg from "@/assets/hero.jpg";
 import brandingImg from "@/assets/branding.jpg";
 import technologyImg from "@/assets/technology.jpg";
 
-const TITLE =
-  "Branding Company & Software Solution Company | Intellectsera Technologies";
+const TITLE = "Branding Company & Software Solution Company | Intellectsera Technologies";
 const DESCRIPTION =
   "Intellectsera Technologies is a branding company and software solution company creating powerful brands, digital products, websites, applications and technology-driven growth solutions.";
 
@@ -159,9 +166,9 @@ function Home() {
               Brands With Purpose, Technology With Intelligence.
             </Heading>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Intellectsera Technologies is a branding company and software solution
-              company helping ambitious businesses transform ideas into powerful brands,
-              intelligent digital experiences and technology-led growth.
+              Intellectsera Technologies is a branding company and software solution company helping
+              ambitious businesses transform ideas into powerful brands, intelligent digital
+              experiences and technology-led growth.
             </p>
             <div className="mt-9">
               <CTAButton to="/contact">Contact Our Team</CTAButton>
@@ -194,13 +201,13 @@ function Home() {
           <Eyebrow>What Makes Us Different</Eyebrow>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             From branding and creative communication to websites, mobile applications, web
-            applications, software solutions and lead generation, we bring strategy,
-            creativity and technology together to build what businesses need next
+            applications, software solutions and lead generation, we bring strategy, creativity and
+            technology together to build what businesses need next
           </p>
           <Heading className="mt-10">We Think Beyond Execution.</Heading>
           <p className="mt-5 max-w-2xl text-base text-muted-foreground">
-            That's why we combine brand thinking, technology and growth strategy instead of
-            treating them as separate services.
+            That's why we combine brand thinking, technology and growth strategy instead of treating
+            them as separate services.
           </p>
         </Reveal>
 
@@ -208,12 +215,8 @@ function Home() {
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={i * 90}>
               <GlassCard className="h-full">
-                <span className="font-display text-xs tracking-[0.24em] text-teal">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-5 font-display text-xl uppercase tracking-[0.08em]">
-                  {p.title}
-                </h3>
+                <span className="font-display text-xs tracking-[0.24em] text-teal">0{i + 1}</span>
+                <h3 className="mt-5 font-display text-xl uppercase tracking-[0.08em]">{p.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
               </GlassCard>
             </Reveal>
@@ -228,9 +231,9 @@ function Home() {
             <Eyebrow>What We Can Do</Eyebrow>
             <Heading className="mt-6">Ideas Are Easy. Building Them Right Is Our Craft.</Heading>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Whether you're building a brand from the ground up, digitising your business
-              or creating a new digital product, our capabilities are designed to take your
-              idea from concept to customer.
+              Whether you're building a brand from the ground up, digitising your business or
+              creating a new digital product, our capabilities are designed to take your idea from
+              concept to customer.
             </p>
           </Reveal>
           <Reveal delay={100}>
@@ -249,21 +252,13 @@ function Home() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {capabilities.map((c, i) => (
-            <Reveal
-              key={c.label}
-              delay={(i % 2) * 90}
-              className={i === 0 ? "md:col-span-2" : ""}
-            >
+            <Reveal key={c.label} delay={(i % 2) * 90} className={i === 0 ? "md:col-span-2" : ""}>
               <GlassCard className="h-full">
                 <span className="eyebrow">{c.label}</span>
-                <h3 className="mt-5 font-display text-2xl leading-tight md:text-3xl">
-                  {c.title}
-                </h3>
+                <h3 className="mt-5 font-display text-2xl leading-tight md:text-3xl">{c.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
                 {c.meta && (
-                  <p className="mt-4 text-xs uppercase tracking-[0.14em] text-teal">
-                    {c.meta}
-                  </p>
+                  <p className="mt-4 text-xs uppercase tracking-[0.14em] text-teal">{c.meta}</p>
                 )}
                 <div className="mt-7">
                   <CTAButton to="/contact" variant="ghost">
@@ -287,10 +282,9 @@ function Home() {
               <span className="mt-2 block text-teal">We Build Our Own Digital Future.</span>
             </Heading>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Technology is part of our DNA. Alongside our client-focused solutions,
-              Intellectsera Technologies is building a portfolio of digital products
-              designed around real-world opportunities across education, business, commerce,
-              culture and lifestyle.
+              Technology is part of our DNA. Alongside our client-focused solutions, Intellectsera
+              Technologies is building a portfolio of digital products designed around real-world
+              opportunities across education, business, commerce, culture and lifestyle.
             </p>
           </Reveal>
           <Reveal delay={100}>
@@ -317,7 +311,10 @@ function Home() {
                   {p.body}
                 </p>
                 <div className="mt-6">
-                  <CTAButton to="/products" variant="ghost">
+                  <CTAButton
+                    to={`${p.name === "SmartHours" ? "https://www.smarthours.in/" : "/contact"}`}
+                    variant="ghost"
+                  >
                     {p.cta}
                   </CTAButton>
                 </div>
@@ -344,14 +341,10 @@ function Home() {
                 <p className="text-teal">And some need all four.</p>
               </div>
               <div className="space-y-4 text-base text-muted-foreground">
+                <p>Our job is to understand where you are today and help build what comes next.</p>
                 <p>
-                  Our job is to understand where you are today and help build what comes
-                  next.
-                </p>
-                <p>
-                  We work with businesses across technology, textiles, manufacturing,
-                  exports, education, fitness, ceramics, travel, professional services and
-                  more.
+                  We work with businesses across technology, textiles, manufacturing, exports,
+                  education, fitness, ceramics, travel, professional services and more.
                 </p>
               </div>
             </div>

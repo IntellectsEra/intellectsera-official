@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.asset.json";
+import { Logo } from "./logo";
 
 const company = [
   { label: "Home", to: "/" },
@@ -36,25 +37,16 @@ export function Footer() {
       <div className="glass-panel mx-auto max-w-6xl rounded-3xl p-8 md:p-12">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <img
-              src={logo.url}
-              alt="Intellectsera Technologies"
-              width={200}
-              height={50}
-              loading="lazy"
-              className="h-11 w-auto rounded-md"
-            />
+            <Logo />
             <p className="eyebrow mt-6">Technology. Branding. Growth.</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              We build brands, software solutions, digital products and growth systems
-              designed to help businesses move forward.
+              We build brands, software solutions, digital products and growth systems designed to
+              help businesses move forward.
             </p>
           </div>
 
           <div>
-            <h3 className="font-display text-xs uppercase tracking-[0.22em] text-teal">
-              Company
-            </h3>
+            <h3 className="font-display text-xs uppercase tracking-[0.22em] text-teal">Company</h3>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
               {company.map((c) => (
                 <li key={c.label}>
@@ -67,24 +59,24 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-xs uppercase tracking-[0.22em] text-teal">
-              Products
-            </h3>
+            <h3 className="font-display text-xs uppercase tracking-[0.22em] text-teal">Products</h3>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
-              {products.map((p) => (
-                <li key={p}>
-                  <Link to="/products" className="transition-colors hover:text-foreground">
-                    {p}
-                  </Link>
-                </li>
-              ))}
+              {products.map((p: any) => {
+                const redirectLink = p === "SmartHours" ? "https://www.smarthours.in/" : "/contact";
+
+                return (
+                  <li key={p}>
+                    <Link to={redirectLink} className="transition-colors hover:text-foreground">
+                      {p}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           <div>
-            <h3 className="font-display text-xs uppercase tracking-[0.22em] text-teal">
-              Services
-            </h3>
+            <h3 className="font-display text-xs uppercase tracking-[0.22em] text-teal">Services</h3>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
               {services.map((s) => (
                 <li key={s}>

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo.asset.json";
+import { Logo } from "./logo";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -30,13 +30,7 @@ export function Header() {
         } transition-all duration-500`}
       >
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <img
-            src={logo.url}
-            alt="Intellectsera Technologies"
-            width={160}
-            height={40}
-            className="h-9 w-auto rounded-md md:h-10"
-          />
+          <Logo />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

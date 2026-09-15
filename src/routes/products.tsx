@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CTAButton, Eyebrow, GlassCard, Heading, Pill, RingMotif, Section } from "@/components/site/ui";
+import {
+  CTAButton,
+  Eyebrow,
+  GlassCard,
+  Heading,
+  Pill,
+  RingMotif,
+  Section,
+} from "@/components/site/ui";
 import { Reveal } from "@/components/site/Reveal";
 import smartHoursImg from "@/assets/smarthours.jpg";
 import technologyImg from "@/assets/technology.jpg";
@@ -117,13 +125,13 @@ function Products() {
             </Heading>
             <div className="mt-7 space-y-5 text-base leading-relaxed text-muted-foreground">
               <p>
-                At Intellectsera Technologies, we create digital products designed around
-                real-world needs, emerging opportunities and meaningful user experiences.
+                At Intellectsera Technologies, we create digital products designed around real-world
+                needs, emerging opportunities and meaningful user experiences.
               </p>
               <p>
-                From education and business operations to customer engagement, commerce,
-                culture and fitness, our growing product ecosystem reflects our belief that
-                technology should be useful, intuitive and built to create value.
+                From education and business operations to customer engagement, commerce, culture and
+                fitness, our growing product ecosystem reflects our belief that technology should be
+                useful, intuitive and built to create value.
               </p>
             </div>
             <div className="mt-9">
@@ -160,8 +168,8 @@ function Products() {
                 <p>A great product begins with a simple question:</p>
                 <p className="font-display text-xl text-teal">What problem are we solving?</p>
                 <p>
-                  We look beyond features and functionality to understand the people,
-                  behaviours and opportunities behind every product.
+                  We look beyond features and functionality to understand the people, behaviours and
+                  opportunities behind every product.
                 </p>
               </div>
               <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
@@ -170,8 +178,8 @@ function Products() {
                   Research → Strategy → Design → Technology → Experience
                 </p>
                 <p>
-                  The result is digital products created not simply to exist, but to solve,
-                  simplify and evolve.
+                  The result is digital products created not simply to exist, but to solve, simplify
+                  and evolve.
                 </p>
               </div>
             </div>
@@ -196,14 +204,14 @@ function Products() {
                   together through a structured digital environment.
                 </p>
                 <p>
-                  Designed with the modern learner in mind, SmartHours reflects our belief
-                  that technology can make learning more accessible, organised and engaging.
+                  Designed with the modern learner in mind, SmartHours reflects our belief that
+                  technology can make learning more accessible, organised and engaging.
                 </p>
                 <p>It is more than a digital platform.</p>
                 <p>It is our vision for a smarter learning experience.</p>
               </div>
               <div className="mt-8">
-                <CTAButton to="/contact">Visit SmartHours</CTAButton>
+                <CTAButton to="https://www.smarthours.in/">Visit SmartHours</CTAButton>
               </div>
             </div>
             <img
@@ -223,8 +231,8 @@ function Products() {
           <Eyebrow>Our Digital Product Ecosystem</Eyebrow>
           <Heading className="mt-6">Built Around Different Possibilities.</Heading>
           <p className="mt-5 max-w-2xl text-base text-muted-foreground">
-            Our product ecosystem spans multiple categories, each created with a distinct
-            purpose and digital experience.
+            Our product ecosystem spans multiple categories, each created with a distinct purpose
+            and digital experience.
           </p>
         </Reveal>
 
@@ -232,12 +240,8 @@ function Products() {
           {ecosystem.map((p, i) => (
             <Reveal key={p.name} delay={(i % 2) * 90}>
               <GlassCard className="flex h-full flex-col">
-                <span className="font-display text-xs tracking-[0.24em] text-teal">
-                  {p.no}
-                </span>
-                <h3 className="mt-4 font-display text-2xl uppercase tracking-[0.08em]">
-                  {p.name}
-                </h3>
+                <span className="font-display text-xs tracking-[0.24em] text-teal">{p.no}</span>
+                <h3 className="mt-4 font-display text-2xl uppercase tracking-[0.08em]">{p.name}</h3>
                 <p className="mt-3 text-base text-teal">{p.tagline}</p>
                 <div className="mt-4 flex-1 space-y-3 text-sm leading-relaxed text-muted-foreground">
                   {p.body.map((b) => (
